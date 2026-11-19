@@ -4,155 +4,127 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herik Kato — Desenvolvedor Backend</title>
-<meta name="description" content="Herik Kato, desenvolvedor backend com Java, Spring Boot e Kafka. Portfólio de projetos.">
+<meta name="description" content="Herik Kato, desenvolvedor backend com Java e Spring Boot. Microsserviços, Kafka, pagamentos PIX, BPMN e IA aplicada a sistemas financeiros.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f13;--s1:#121820;--s2:#161f2b;--s3:#1c2430;--line:rgba(255,255,255,.08);--mint:#00ff87;--em:#10b981;--t1:#f3f4f6;--t2:#9ca3af;--t3:#6b7280}
+:root{color-scheme:dark;--bg:#04080f;--s1:#0a121f;--s2:#0f1b2d;--line:rgba(46,150,255,.18);--blue:#0a9bff;--glow:rgba(10,155,255,.45);--ok:#18d26e;--t1:#fff;--t2:#a9b8cc;--t3:#6f8099}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--t1);font:400 14px/22px Inter,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--t1);font:400 15px/25px Inter,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.mono,.k,.lb{font-family:'JetBrains Mono',monospace}
-.w{max-width:1200px;margin:0 auto;padding:0 1.5rem}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
-.lb{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif}
+.w{max-width:1160px;margin:0 auto;padding:0 1.5rem}
+.sp{letter-spacing:.38em;text-transform:uppercase;font-size:12px;color:var(--t2)}
 
-header{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;background:rgba(11,15,19,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-header .w{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.logo{font:700 17px 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:var(--t1);display:flex;align-items:center;white-space:nowrap}
-.logo i{width:2px;height:1.15em;margin-left:2px;background:var(--mint);animation:blink 1s steps(2) infinite}
-.ty{display:inline-block;min-width:11.6em;color:var(--mint)}
-nav{display:flex;gap:.5rem}
-nav a{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);padding:6px 12px;border-radius:6px;transition:color .2s,background .2s}
+header{position:fixed;inset:0 0 auto;z-index:50;height:64px;background:rgba(4,8,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 16px Montserrat,sans-serif;letter-spacing:.02em}
+.logo b{color:var(--blue)}
+nav{display:flex;gap:.25rem}
+nav a{font-size:13px;font-weight:500;color:var(--t2);padding:6px 12px;border-radius:6px;transition:color .2s,background .2s}
 nav a:hover{color:var(--t1);background:var(--s2)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.04em;transition:all .2s}
-.b1{background:var(--mint);color:var(--bg);box-shadow:0 0 20px rgba(0,255,135,.2)}
-.b1:hover{box-shadow:0 0 28px rgba(0,255,135,.4)}
-.b2{border:1px solid rgba(255,255,255,.15);color:var(--t1)}
-.b2:hover{border-color:var(--mint);color:var(--mint)}
+.btn{display:inline-flex;align-items:center;padding:12px 24px;border-radius:6px;font:600 14px Inter,sans-serif;transition:box-shadow .2s,border-color .2s}
+.b1{background:var(--blue);color:#021220;box-shadow:0 0 22px var(--glow)}
+.b1:hover{box-shadow:0 0 34px var(--glow)}
+.b2{border:1px solid var(--line);color:var(--t1);background:var(--s1)}
+.b2:hover{border-color:var(--blue)}
 
-.hero{padding:7rem 0 4rem;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-8rem;right:20%;width:24rem;height:24rem;background:rgba(0,255,135,.08);border-radius:50%;filter:blur(80px);pointer-events:none}
-.hg{display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:center;position:relative}
-.live{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;background:var(--s2);border-radius:999px;margin-bottom:1.5rem}
-.live::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 2s ease-in-out infinite}
-h1{font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1;text-transform:uppercase;font-weight:700;margin-bottom:1.5rem}
-h1 em{font-style:normal;color:var(--mint);text-shadow:0 0 24px rgba(0,255,135,.4)}
-.lead{font-size:16px;line-height:26px;color:var(--t2);max-width:560px;margin-bottom:2rem}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:2rem}
-.more{font:500 11px 'JetBrains Mono',monospace;color:var(--t2);padding:6px 8px}
-.more:hover{color:var(--mint)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
-.st{background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:1rem}
-.st b{display:block;font:700 26px/1.1 'Space Grotesk',sans-serif;color:var(--mint)}
-.st:nth-child(even) b{color:var(--em)}
-.st span{display:block;margin-top:6px;font:500 10px/14px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--t2)}
+/* HERO: letreiro central, como no banner */
+.hero{position:relative;padding:8rem 0 4rem;overflow:hidden;text-align:center;isolation:isolate}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(60% 50% at 50% 30%,rgba(10,155,255,.16),transparent 70%),
+ linear-gradient(135deg,transparent 0 12%,rgba(10,155,255,.07) 12% 12.3%,transparent 12.3%),
+ linear-gradient(225deg,transparent 0 12%,rgba(10,155,255,.07) 12% 12.3%,transparent 12.3%)}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;z-index:-1;background:linear-gradient(90deg,transparent,var(--blue) 30%,var(--blue) 70%,transparent);box-shadow:0 0 24px var(--glow)}
+.ttl{display:flex;align-items:center;justify-content:center;gap:1.25rem;margin-bottom:.75rem}
+.ttl::before,.ttl::after{content:'';flex:0 1 140px;height:1px;background:linear-gradient(90deg,transparent,var(--blue))}
+.ttl::after{transform:scaleX(-1)}
+h1{font-weight:800;font-size:clamp(2.8rem,9vw,6.5rem);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+h1 span{color:var(--blue);text-shadow:0 0 30px var(--glow)}
+.tag{margin:1.25rem auto 2.5rem;display:flex;align-items:center;justify-content:center;gap:1rem;font-size:clamp(14px,2vw,19px);letter-spacing:.1em;color:var(--t1)}
+.tag::before,.tag::after{content:'';width:60px;height:1px;background:var(--line)}
+.code{display:none;position:absolute;left:4%;top:9rem;width:150px;filter:drop-shadow(0 0 14px var(--glow))}
+.strip{display:flex;flex-wrap:wrap;justify-content:center;max-width:860px;margin:0 auto 2.5rem}
+.strip span{padding:6px 22px;font-weight:600;font-size:14px;border-left:1px solid var(--line)}
+.strip span:first-child{border-left:0}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;margin-bottom:1.75rem;border:1px solid var(--line);border-radius:999px;background:var(--s1);font-size:13px;color:var(--t2)}
+.status::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s ease-in-out infinite}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
 
-.ph{position:relative;width:min(360px,100%);margin-left:auto;aspect-ratio:9/11}
-.ph::before{content:'';position:absolute;inset:-2px;background:linear-gradient(135deg,var(--mint),#0066ff,transparent)}
-.ph::after{content:'';position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:1px solid rgba(0,255,135,.2);z-index:-1}
-.ph img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(20%) contrast(1.05)}
-.ph .bd{position:absolute;right:-20px;bottom:-20px;z-index:2;background:var(--mint);color:#000;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:12px 20px}
+section.s{padding:5rem 0}
+.alt{background:var(--s1);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;font-weight:800;margin-bottom:.75rem}
+.sub{color:var(--t2);max-width:600px;margin-bottom:2.5rem}
 
-section.s{padding:4.5rem 0}
-.alt{background:#0b0f13}
-.sh{margin-bottom:2.5rem}
-.sh .lb{display:flex;align-items:center;gap:12px;margin-bottom:.5rem}
-.sh .lb::after{content:'';width:48px;height:1px;background:var(--line)}
-h2{font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1.1;font-weight:700}
-.sh p{color:var(--t2);max-width:560px;margin-top:.75rem}
-
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
-.c{display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:1.5rem;background:rgba(18,24,32,.75);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:8px;transition:border-color .2s,box-shadow .2s}
-.c:hover{border-color:rgba(0,255,135,.3);box-shadow:0 0 20px rgba(0,255,135,.1)}
-.c.wide{grid-column:1/-1}
-.mt{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
-.mt span{font:400 11px 'JetBrains Mono',monospace;color:var(--t2)}
-.mt .tg{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:10px;color:var(--mint);background:var(--s3);padding:3px 8px;border-radius:4px}
-.c h3{font-size:20px;line-height:26px;font-weight:600;margin-bottom:.6rem}
-.c p{color:var(--t2)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem}
-.k{font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--s2);border:1px solid var(--line);color:var(--t2)}
-.k.h{border-color:rgba(0,255,135,.4);color:var(--mint)}
-.im{padding:10px 12px;background:rgba(0,255,135,.05);border-left:2px solid var(--mint);border-radius:0 4px 4px 0;font:400 11px/17px 'JetBrains Mono',monospace;color:var(--mint)}
-.gh{display:inline-block;margin-top:1rem;font:500 12px 'JetBrains Mono',monospace;color:var(--mint)}
-.gh:hover{text-decoration:underline}
-
-.ab{display:grid;grid-template-columns:5fr 7fr;gap:3rem}
-.ab .tx{display:flex;flex-direction:column;gap:1rem;color:var(--t2);margin-top:1.5rem}
+.ab{display:grid;grid-template-columns:5fr 7fr;gap:3.5rem;align-items:start}
+.ab p{color:var(--t2);margin-top:1rem}
 .ab strong{color:var(--t1);font-weight:600}
-.pr{margin-top:1.5rem;padding:1rem;background:var(--s1);border:1px solid var(--line);border-radius:8px}
-.pr b{display:block;font:600 11px 'JetBrains Mono',monospace;color:var(--mint);margin-bottom:4px}
-.pr span{font:500 11px/16px 'JetBrains Mono',monospace;text-transform:uppercase}
-.sk{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;align-content:start}
-.sk .c{gap:.5rem;justify-content:flex-start}
-.sk h3{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;margin:0}
-.sk .tags{margin-top:.5rem}
+.lead{font-size:17px;line-height:28px;color:var(--t1)!important}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1.75rem}
+.nums div{padding:1rem;background:var(--s1);border:1px solid var(--line);border-radius:6px}
+.nums b{display:block;font:800 24px Montserrat,sans-serif;color:var(--blue)}
+.nums span{font-size:12px;color:var(--t2)}
+.sk{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.box{padding:1.25rem;background:var(--s1);border:1px solid var(--line);border-radius:6px}
+.box h3{font-size:14px;font-weight:800;margin-bottom:.75rem}
+.k{display:inline-block;margin:0 6px 6px 0;padding:3px 10px;font-size:12px;border-radius:4px;background:var(--s2);border:1px solid var(--line);color:var(--t2)}
+.k.h{color:var(--blue);border-color:rgba(10,155,255,.5)}
 
-.ct{max-width:820px;margin:0 auto;padding:3rem 1.5rem;text-align:center;background:rgba(18,24,32,.75);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1.25rem}
-.ct p{color:var(--t2);max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.c{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;padding:1.5rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.c.f{border-color:rgba(10,155,255,.5);box-shadow:inset 0 0 40px rgba(10,155,255,.07)}
+.c:hover{border-color:var(--blue)}
+.c small{font-size:12px;font-weight:600;color:var(--blue)}
+.c h3{font-size:19px;line-height:1.3;margin:.35rem 0 .6rem}
+.c p{color:var(--t2);font-size:14px;line-height:23px}
+.c .k{margin-top:.9rem}
+.gh{font-size:13px;font-weight:600;color:var(--blue)}
+.gh:hover{text-decoration:underline}
+.grid .c:last-child:nth-child(odd){grid-column:1/-1}
+
+.tl{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.ct{max-width:760px;margin:0 auto;padding:3.5rem 1.5rem;text-align:center;border:1px solid var(--line);border-radius:10px;background:radial-gradient(70% 90% at 50% 0,rgba(10,155,255,.14),transparent),var(--s1)}
+.ct p{color:var(--t2);max-width:520px;margin:0 auto 1.75rem}
 .ct strong{color:var(--t1)}
-.ct .cta{justify-content:center;margin:.5rem 0 0}
+footer{border-top:1px solid var(--line);padding:1.75rem 0;color:var(--t3);font-size:13px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 
-footer{border-top:1px solid var(--line);padding:2rem 0}
-footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
-footer p{font-size:12px;color:var(--t3);margin-top:2px}
-footer nav a{padding:4px 8px}
-
-@keyframes blink{50%{opacity:0}}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(0,255,135,0)}0%{box-shadow:0 0 0 0 rgba(0,255,135,.5)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,210,110,.5)}100%{box-shadow:0 0 0 8px rgba(24,210,110,0)}}
+@media (min-width:1180px){.code{display:block}}
+@media (max-width:860px){nav{display:none}.ab,.grid,.sk,.tl{grid-template-columns:1fr}.sp{letter-spacing:.2em;font-size:11px}.ttl::before,.ttl::after,.tag::before,.tag::after{display:none}.strip span{padding:6px 14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media (max-width:1100px){.hd{display:none}}
-@media (max-width:900px){
- nav,.hd{display:none}
- .hg,.ab{grid-template-columns:1fr}
- .ph{margin:0 auto 20px;width:min(300px,86%);order:-1}
- .grid,.sk{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
- .hero{padding-top:6rem}
-}
 </style>
 </head>
 <body>
 
 <header>
   <div class="w">
-    <a class="logo" href="#topo" aria-label="Herik Kato, Desenvolvedor Backend"><span class="nm">Herik Kato&nbsp;–&nbsp;</span><span class="ty" data-words='["Desenvolvedor Backend"]' aria-hidden="true">Desenvolvedor Backend</span><i aria-hidden="true"></i></a>
+    <a class="logo" href="#topo">HERIK <b>KATO</b></a>
     <nav aria-label="Principal">
-      <a href="#sobre">Sobre</a>
-      <a href="#tecnologias">Tecnologias</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#contato">Contato</a>
+      <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#formacao">Formação</a><a href="#contato">Contato</a>
     </nav>
-    <a class="btn b1 hd" href="#contato">Contato rápido</a>
+    <a class="btn b1" href="#contato">Contato</a>
   </div>
 </header>
 
 <main id="topo">
 <section class="hero">
-  <div class="w hg">
-    <div>
-      <div class="live lb">Disponível para oportunidades</div>
-      <h1>Backend<br><em>Engineer</em></h1>
-      <p class="lead">Desenvolvedor backend com Java e Spring Boot. Construo microsserviços orientados a eventos com Kafka, com observabilidade em Datadog e deploy na AWS. Meu foco são sistemas financeiros: pagamentos, antifraude e reconciliação.</p>
-      <div class="cta">
-        <a class="btn b1" href="https://github.com/HerikKou" target="_blank" rel="noopener">Ver no GitHub</a>
-        <a class="btn b2" href="https://linkedin.com/in/herik-kato-dev" target="_blank" rel="noopener">Conectar no LinkedIn</a>
-        <a class="more" href="#contato">Conversar sobre vagas ↓</a>
-      </div>
-      <div class="stats">
-        <div class="st"><b>7</b><span>Projetos no GitHub</span></div>
-        <div class="st"><b>3 anos</b><span>Estudo e código contínuo</span></div>
-        <div class="st"><b>AWS</b><span>Deploy real em EC2</span></div>
-        <div class="st"><b>Kafka</b><span>Pipelines event-driven</span></div>
-      </div>
+  <svg class="code" viewBox="0 0 100 100" fill="none" stroke="#0a9bff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 28 8 50l22 22M70 28l22 22-22 22M56 18 44 82"/></svg>
+  <div class="w">
+    <div class="ttl sp">Desenvolvedor Backend</div>
+    <h1>Herik <span>Kato</span></h1>
+    <p class="tag">Construindo soluções escaláveis e eficientes</p>
+    <div class="strip" aria-label="Tecnologias principais">
+      <span>Java</span><span>Spring Boot</span><span>Kafka</span><span>AWS</span><span>Mercado Pago</span><span>Datadog</span><span>IA</span>
     </div>
-    <div class="ph">
-      <img src="https://avatars.githubusercontent.com/u/184791741?v=4" alt="Foto de Herik Kato" width="750" height="1000">
-      <div class="bd">Backend</div>
+    <div class="status">Disponível para oportunidades</div>
+    <div class="cta">
+      <a class="btn b1" href="https://github.com/HerikKou" target="_blank" rel="noopener">Ver GitHub</a>
+      <a class="btn b2" href="https://linkedin.com/in/herik-kato-dev" target="_blank" rel="noopener">Conectar no LinkedIn</a>
+      <a class="btn b2" href="mailto:herikkou@gmail.com">Enviar e-mail</a>
     </div>
   </div>
 </section>
@@ -160,95 +132,40 @@ footer nav a{padding:4px 8px}
 <section class="s" id="sobre">
   <div class="w ab">
     <div>
-      <div class="lb">Trajetória e stack</div>
-      <h2 style="margin-top:.5rem">Quem sou eu</h2>
-      <div class="tx">
-        <p>Formado em <strong>Análise e Desenvolvimento de Sistemas pela UMC</strong>. Participei como <strong>Tech Lead no bootcamp SYS4B</strong>, liderando a arquitetura e as decisões técnicas do projeto.</p>
-        <p>Meu foco é a engenharia de backend: <strong>Java e Spring</strong>, microsserviços isolados e mensageria com <strong>Apache Kafka</strong>, com observabilidade em Datadog e deploy na AWS.</p>
+      <h2>Quem sou eu</h2>
+      <p class="lead">Desenvolvedor Backend com foco em Java e Spring Boot. Acredito que desenvolver sistemas vai além da tecnologia: é compreender o problema de negócio e construir soluções alinhadas às necessidades de quem as utiliza.</p>
+      <p>Tenho experiência prática com <strong>microsserviços</strong>, <strong>Apache Kafka</strong>, <strong>análise de crédito</strong>, <strong>pagamentos PIX com Mercado Pago</strong>, <strong>Flowable BPMN</strong> e <strong>integração com IA</strong>. Busco criar soluções backend confiáveis, com qualidade, segurança e integridade dos dados.</p>
+      <div class="nums">
+        <div><b>9</b><span>projetos no portfólio</span></div>
+        <div><b>EC2</b><span>deploy real na AWS</span></div>
+        <div><b>Kafka</b><span>sistemas orientados a eventos</span></div>
+        <div><b>LLM</b><span>IA que explica, regra que decide</span></div>
       </div>
-      <div class="pr"><b>PRINCÍPIO DE ENGENHARIA</b><span>Código limpo, arquitetura sólida e observabilidade</span></div>
     </div>
-    <div class="sk" id="tecnologias">
-      <div class="c"><h3>Backend</h3><div class="tags"><span class="k">Java 8/17/21</span><span class="k h">Spring Boot</span><span class="k">Spring Security</span><span class="k">FastAPI</span><span class="k">Python 3</span><span class="k">REST APIs</span></div></div>
-      <div class="c"><h3>Arquitetura e mensageria</h3><div class="tags"><span class="k h">Apache Kafka</span><span class="k">Microsserviços</span><span class="k">Event-driven</span><span class="k">Spring Cloud Gateway</span><span class="k">Docker</span></div></div>
-      <div class="c"><h3>IA e ML</h3><div class="tags"><span class="k h">scikit-learn</span><span class="k">Score de fraude</span><span class="k">Claude API</span><span class="k">LLM</span><span class="k">RAG</span></div></div>
-      <div class="c"><h3>Cloud, dados e testes</h3><div class="tags"><span class="k h">AWS EC2</span><span class="k">Datadog</span><span class="k">PostgreSQL</span><span class="k">MySQL</span><span class="k">JUnit 5</span><span class="k">Mockito</span><span class="k">Pytest</span></div></div>
+    <div class="sk">
+      <div class="box"><h3>Backend</h3><span class="k h">Java 17/21</span><span class="k h">Spring Boot</span><span class="k">Spring Security</span><span class="k">JWT</span><span class="k">Spring Batch</span><span class="k">Hibernate</span><span class="k">Python</span><span class="k">FastAPI</span></div>
+      <div class="box"><h3>Arquitetura</h3><span class="k h">Apache Kafka</span><span class="k">Microsserviços</span><span class="k">Event-driven</span><span class="k">Flowable BPMN</span><span class="k">State Machine</span><span class="k">Retry · DLT · Idempotência</span></div>
+      <div class="box"><h3>Pagamentos e IA</h3><span class="k h">Mercado Pago (PIX)</span><span class="k">Webhooks</span><span class="k h">Claude API</span><span class="k">Spring AI</span><span class="k">scikit-learn</span></div>
+      <div class="box"><h3>Cloud, dados e testes</h3><span class="k h">AWS</span><span class="k h">Docker</span><span class="k">Datadog</span><span class="k">PostgreSQL</span><span class="k">MySQL</span><span class="k">JUnit 5</span><span class="k">Mockito</span><span class="k">GitHub Actions</span></div>
     </div>
   </div>
 </section>
 
 <section class="s alt" id="projetos">
   <div class="w">
-    <div class="sh">
-      <div class="lb">Portfólio</div>
-      <h2>Projetos em destaque</h2>
-      <p>Aplicações construídas para praticar escalabilidade, resiliência assíncrona e integração com IA.</p>
-    </div>
-    <div class="grid">
+    <h2>Projetos em destaque</h2>
+    <p class="sub">Sistemas financeiros construídos a partir de problemas reais: crédito, PIX, boletos, fraude e controle de gastos.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
 
-      <article class="c"><div>
-        <div class="mt"><span>Abril de 2026</span><span class="tg">Machine learning</span></div>
-        <h3>Sistema Antifraude com IA Distribuída</h3>
-        <p>Modelo de IA (scikit-learn) integrado a um pipeline event-driven via Kafka. Analisa o score de fraude de forma assíncrona e decide entre aprovar, bloquear ou encaminhar para análise manual.</p>
-        <div class="tags"><span class="k">Python</span><span class="k">FastAPI</span><span class="k h">scikit-learn</span><span class="k h">Kafka</span><span class="k">Datadog</span><span class="k">Docker</span></div></div>
-        <div><div class="im">▲ Interceptação assíncrona via Kafka, sem latência adicional ao pipeline</div>
-        <a class="gh" href="https://github.com/HerikKou/ProjetoAntifraude" target="_blank" rel="noopener">Ver no GitHub →</a></div>
-      </article>
-
-      <article class="c"><div>
-        <div class="mt"><span>Abril de 2026</span><span class="tg">Microsserviços</span></div>
-        <h3>Gateway de Pagamentos</h3>
-        <p>Fluxo bancário completo em 4 microsserviços isolados, cada um com seu banco, comunicação assíncrona via Kafka e orquestração por Spring Cloud Gateway com autenticação JWT.</p>
-        <div class="tags"><span class="k">Java 17</span><span class="k h">Spring Boot</span><span class="k">Spring Security</span><span class="k h">Kafka</span><span class="k">JWT</span><span class="k">Docker</span></div></div>
-        <div><div class="im">▲ Desacoplamento via Kafka eliminou ponto único de falha — latência reduzida ~40%</div>
-        <a class="gh" href="https://github.com/HerikKou/Processamento_Bancario" target="_blank" rel="noopener">Ver no GitHub →</a></div>
-      </article>
-
-      <article class="c"><div>
-        <div class="mt"><span>Maio de 2026</span><span class="tg">Fintech e auditoria</span></div>
-        <h3>Serviço de Reconciliação Financeira</h3>
-        <p>Serviço de auditoria que cruza dados de 3 domínios (transação, antifraude e pagamento) e classifica cada operação, detectando inconsistências silenciosas em sistemas distribuídos.</p>
-        <div class="tags"><span class="k">Java 21</span><span class="k h">Spring Boot</span><span class="k h">Spring Cache</span><span class="k">Hibernate</span><span class="k">MySQL</span><span class="k">Docker</span></div></div>
-        <div><div class="im">▲ Spring Cache reduziu ~60% das chamadas ao banco em consultas recorrentes</div>
-        <a class="gh" href="https://github.com/HerikKou/Projeto_Reconciliacao" target="_blank" rel="noopener">Ver no GitHub →</a></div>
-      </article>
-
-      <article class="c"><div>
-        <div class="mt"><span>Dezembro de 2025</span><span class="tg">Cloud</span></div>
-        <h3>Deploy de API Java na AWS EC2</h3>
-        <p>API Java com deploy real em instância EC2 da AWS: configuração de ambiente, security groups, acesso SSH e exposição pública do endpoint.</p>
-        <div class="tags"><span class="k">Java</span><span class="k h">AWS EC2</span><span class="k">Spring Boot</span><span class="k">Cloud</span></div></div>
-        <div><div class="im">▲ Experiência prática com deploy em cloud real, não apenas local</div>
-        <a class="gh" href="https://github.com/HerikKou/Criando-uma-API-para-fazer-deploy-na-AWS" target="_blank" rel="noopener">Ver no GitHub →</a></div>
-      </article>
-
-      <article class="c"><div>
-        <div class="mt"><span>Junho de 2026</span><span class="tg">Event-driven</span></div>
-        <h3>Plataforma de Gestão de Boletos</h3>
-        <p>Plataforma distribuída que automatiza o monitoramento, a notificação pré-vencimento e o processamento de pagamentos, evitando esquecimentos e juros por atraso.</p>
-        <div class="tags"><span class="k">Java</span><span class="k h">Spring Boot</span><span class="k h">Kafka</span><span class="k">PostgreSQL</span><span class="k">Cache</span><span class="k">Docker</span></div></div>
-        <div><div class="im">▲ Ciclo completo do boleto: emissão, vencimento, baixa e notificações automatizadas</div>
-        <a class="gh" href="https://github.com/HerikKou/Plataforma_de_Gestao_de_Boletos" target="_blank" rel="noopener">Ver no GitHub →</a></div>
-      </article>
-
-      <article class="c"><div>
-        <div class="mt"><span>Junho de 2026</span><span class="tg">GenAI + EDA</span></div>
-        <h3>Sistema de Análise de Crédito com IA</h3>
-        <p>Microsserviços que avaliam risco de crédito a partir de dados financeiros e histórico de compras. Calcula o score via Kafka e usa IA generativa para explicar a situação do usuário em linguagem natural.</p>
-        <div class="tags"><span class="k">Java 17</span><span class="k h">Spring Boot</span><span class="k h">Apache Kafka</span><span class="k">PostgreSQL</span><span class="k h">Claude API</span><span class="k">Docker</span></div></div>
-        <div><div class="im">▲ Retry, DLQ e idempotência, com IA integrada à análise de crédito</div>
-        <a class="gh" href="https://github.com/HerikKou/Limites-de-credito-com-IA" target="_blank" rel="noopener">Ver no GitHub →</a></div>
-      </article>
-
-      <article class="c wide"><div>
-        <div class="mt"><span>Junho de 2026</span><span class="tg">LLM + EDA</span></div>
-        <h3>Controle Financeiro com LLM</h3>
-        <p>Plataforma de controle financeiro orientada a eventos. Os pagamentos são consolidados mensalmente por um serviço de extrato, que publica eventos consumidos por um serviço de IA que gera recomendações e projeções de economia.</p>
-        <div class="tags"><span class="k">Java 21</span><span class="k h">Spring Boot</span><span class="k h">Apache Kafka</span><span class="k">Microsserviços</span><span class="k h">LLM</span><span class="k">RAG</span><span class="k">AWS</span></div></div>
-        <div><div class="im">◈ Gastos por categoria · sugestões de redução de custos · projeção de economia por mês</div>
-        <a class="gh" href="https://github.com/HerikKou/Controle_financeiro" target="_blank" rel="noopener">Ver no GitHub →</a></div>
-      </article>
-
+<section class="s" id="formacao">
+  <div class="w">
+    <h2>Formação e experiência</h2>
+    <p class="sub">Graduação, trabalho em equipe e aprendizado contínuo.</p>
+    <div class="tl">
+      <div class="box"><h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3><p style="color:var(--t2);font-size:14px">Universidade de Mogi das Cruzes (UMC), 2024–2025.</p></div>
+      <div class="box"><h3>Bootcamp Sys4B — Tech Lead</h3><p style="color:var(--t2);font-size:14px">Defini a arquitetura e as decisões técnicas do time. Trabalhei com regras de negócio, controle de acesso, testes automatizados e Scrum.</p></div>
     </div>
   </div>
 </section>
@@ -256,9 +173,8 @@ footer nav a{padding:4px 8px}
 <section class="s alt" id="contato">
   <div class="w">
     <div class="ct">
-      <div class="lb">Open for hiring</div>
       <h2>Vamos conversar?</h2>
-      <p>Estou buscando minha primeira oportunidade profissional como <strong>Desenvolvedor Backend</strong>. Aberto a conversas sobre vagas, projetos e colaborações.</p>
+      <p>Busco minha primeira oportunidade como <strong>Desenvolvedor Backend</strong>, em São Paulo, remoto ou híbrido. Fale comigo sobre vagas, projetos ou arquitetura de sistemas financeiros.</p>
       <div class="cta">
         <a class="btn b1" href="mailto:herikkou@gmail.com">herikkou@gmail.com</a>
         <a class="btn b2" href="https://linkedin.com/in/herik-kato-dev" target="_blank" rel="noopener">LinkedIn</a>
@@ -269,31 +185,24 @@ footer nav a{padding:4px 8px}
 </section>
 </main>
 
-<footer>
-  <div class="w">
-    <div><div class="logo" role="img" aria-label="Herik Kato, Desenvolvedor Backend"><span class="nm">Herik Kato&nbsp;–&nbsp;</span><span class="ty" data-words='["Desenvolvedor Backend"]' aria-hidden="true">Desenvolvedor Backend</span><i aria-hidden="true"></i></div><p>© 2026</p></div>
-    <nav aria-label="Rodapé">
-      <a href="https://github.com/HerikKou" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/herik-kato-dev" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:herikkou@gmail.com">E-mail</a>
-    </nav>
-  </div>
-</footer>
+<footer><div class="w"><span>© 2026 Herik Kato</span><span>Java · Spring Boot · Kafka · AWS</span></div></footer>
 
 <script>
-document.querySelectorAll('.ty').forEach(function(el){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var words=JSON.parse(el.dataset.words),w=0,i=0,del=false;
-  el.textContent='';
-  (function tick(){
-    var t=words[w],d=del?35:80;
-    i+=del?-1:1;
-    el.textContent=t.slice(0,i);
-    if(!del&&i===t.length){d=1800;del=true}
-    else if(del&&i===0){del=false;w=(w+1)%words.length;d=350}
-    setTimeout(tick,d);
-  })();
-});
+var P=[
+{f:1,t:"FlowBank",g:"Aprovação de crédito",d:"Aprovação de limite de crédito com o fluxo modelado em Flowable BPMN (User Task, Service Task e Exclusive Gateway), JWT e trilha de auditoria de cada decisão. Rodando em AWS EC2 com Docker Compose.",k:["Java 21","Flowable BPMN","Spring Security","PostgreSQL","AWS EC2"],u:"FlowBank"},
+{f:1,t:"Loja PIX com IA",g:"Pagamentos e IA",d:"E-commerce com pagamento PIX e QR Code via Mercado Pago, confirmado por webhook. Uma rotina diária em Spring Batch usa o Claude (Spring AI) para analisar as vendas e gerar alertas de estoque.",k:["Spring Boot","Mercado Pago","Spring Batch","Spring AI","JWT"],u:"loja-pix-IA"},
+{f:1,t:"Análise de Crédito com IA",g:"Event-driven e IA",d:"5 microsserviços com Kafka calculam o score de risco e usam o Claude para explicar o cenário em linguagem natural. Se o risco é alto, o usuário recebe um e-mail. Retry, DLQ e idempotência.",k:["Apache Kafka","Claude API","PostgreSQL","Datadog","Docker"],u:"Limites-de-credito-com-IA"},
+{t:"Devolução de Pagamento PIX",g:"Microsserviços",d:"7 microsserviços de disputa PIX. O score e as regras de negócio decidem, e a IA só explica a decisão ao cliente. Retry com backoff exponencial, DLT e histórico de auditoria.",k:["Apache Kafka","Claude API","Retry · DLT","Datadog"],u:"Devolucao-de-Pagamento"},
+{t:"Plataforma de Gestão de Boletos",g:"State Machine",d:"4 microsserviços que automatizam o ciclo do boleto, com alertas 3 dias antes do vencimento, juros automáticos, State Machine e dados sensíveis isolados em um único serviço.",k:["Java 21","Apache Kafka","Thymeleaf","JUnit","Mockito"],u:"Plataforma_de_Gestao_de_Boletos"},
+{t:"Controle Financeiro com LLM",g:"LLM e Kafka",d:"Consolida os gastos mensais e aciona o Claude para gerar recomendações. A comunicação entre serviços é 100% via Kafka, com retry, DLT, idempotência e State Machine.",k:["Java 17","Apache Kafka","Claude API","AWS ECS/ECR"],u:"Controle_financeiro"},
+{t:"Sistema Antifraude com IA",g:"Machine learning",d:"Modelo scikit-learn integrado a um pipeline Kafka. Calcula o score de fraude de forma assíncrona e decide entre aprovar, bloquear ou encaminhar para análise manual.",k:["Python","FastAPI","scikit-learn","Kafka","Docker"],u:"ProjetoAntifraude"},
+{t:"Gateway de Pagamentos",g:"Microsserviços",d:"Fluxo bancário em 4 microsserviços isolados, cada um com seu banco, comunicação via Kafka e entrada única por Spring Cloud Gateway com autenticação JWT.",k:["Java 17","Spring Cloud Gateway","Kafka","JWT"],u:"Processamento_Bancario"},
+{t:"Serviço de Reconciliação Financeira",g:"Auditoria",d:"Cruza dados de transação, antifraude e pagamento para classificar cada operação e detectar inconsistências silenciosas em sistemas distribuídos. Usa Spring Cache para consultas recorrentes.",k:["Java 21","Spring Cache","Hibernate","MySQL"],u:"Projeto_Reconciliacao"}
+];
+document.getElementById('grid').innerHTML=P.map(function(p){
+ return '<article class="c'+(p.f?' f':'')+'"><div><small>'+p.g+'</small><h3>'+p.t+'</h3><p>'+p.d+'</p>'+
+ p.k.map(function(x){return '<span class="k">'+x+'</span>'}).join('')+'</div>'+
+ '<a class="gh" href="https://github.com/HerikKou/'+p.u+'" target="_blank" rel="noopener">Ver no GitHub</a></article>'}).join('');
 </script>
 </body>
 </html>
